@@ -18,7 +18,7 @@
 
     <style>
         :root {
-            /* ZÖLD TÉMA - Lecserélve a kék/liláról */
+            /* ZÖLD TÉMA */
             --primary-green: #10B981; /* Tailwind emerald-500 */
             --dark-green: #065F46;   /* Tailwind emerald-800 */
             --light-green: #D1FAE5;  /* Tailwind emerald-100 */
@@ -42,9 +42,11 @@
         .bg-primary-green { background-color: var(--primary-green); }
         .hover\:bg-dark-green:hover { background-color: var(--dark-green); }
         .border-light-green { border-color: var(--light-green); }
+        
+        /* CTA SÁV (MOST MÁR VILÁGOS HÁTTÉRREL) */
         .cta-gradient {
-            /* Kékről/liláról zöldre/tealre cserélve */
-            @apply bg-gradient-to-r from-emerald-700 to-teal-800 text-white;
+            /* Eltávolítva: @apply bg-gradient-to-r from-emerald-700 to-teal-800 text-white; */
+            /* Helyette a HTML-ben: bg-emerald-50 */
         }
 
         /* General button styles (ZÖLDRE FRISSÍTVE) */
@@ -54,10 +56,7 @@
         .btn-secondary {
             @apply border border-gray-300 text-text-medium px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors duration-300 flex items-center justify-center;
         }
-        /* Gomb a sötét CTA háttereken (ZÖLDRE FRISSÍTVE) */
-        .btn-on-dark {
-            @apply bg-white text-primary-green px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300 flex items-center justify-center;
-        }
+        
         
         /* Glass / Blur Effekt a Fejlécekhez */
         .header-sticky {
@@ -80,7 +79,6 @@
             width: 50%;
             padding-top: 50%;
             border-radius: 50%;
-            /* Kékről Zöldre */
             background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0) 70%);
             filter: blur(60px);
             z-index: 0;
@@ -93,7 +91,6 @@
             width: 60%;
             padding-top: 60%;
             border-radius: 50%;
-            /* Liláról Tealre */
             background: radial-gradient(circle, rgba(20, 184, 166, 0.1) 0%, rgba(20, 184, 166, 0) 70%);
             filter: blur(80px);
             z-index: 0;
@@ -119,7 +116,6 @@
             @apply text-text-medium text-sm;
         }
         .feature-card .icon-wrapper {
-            /* ZÖLDRE FRISSÍTVE */
             @apply w-12 h-12 rounded-full flex items-center justify-center mb-4 text-primary-green bg-emerald-50;
         }
         .feature-card h4 {
@@ -176,7 +172,6 @@
             @apply text-sm text-gray-600 hover:text-gray-900 transition-colors py-2 px-3 rounded-lg;
         }
         .sidebar-link.active {
-            /* ZÖLDRE FRISSÍTVE */
             @apply font-medium text-primary-green bg-emerald-50;
         }
         .sidebar-group-title {
@@ -190,11 +185,10 @@
         #docs-page-content main ul { @apply list-disc list-inside text-gray-700 leading-relaxed mb-4 pl-6; }
         #docs-page-content main ol { @apply list-decimal list-inside text-gray-700 leading-relaxed mb-4 pl-6; }
         #docs-page-content main a { 
-            /* ZÖLDRE FRISSÍTVE */
             @apply text-primary-green hover:underline; 
         }
         
-        /* ÚJ: FÜLES (TABBED) FELÜLET A KÓDHOZ */
+        /* FÜLES (TABBED) FELÜLET A KÓDHOZ */
         .code-tabs-wrapper {
             @apply rounded-lg shadow-md my-6 bg-gray-900;
         }
@@ -224,7 +218,6 @@
         #docs-page-content pre {
             @apply p-5 overflow-x-auto text-sm font-mono;
             /* Eltávolítva: bg-gray-900, rounded-lg, my-6, shadow-md (ezt a wrapper kezeli) */
-            /* Eltávolítva: pt-12 (ezt a wrapper kezeli) */
         }
         #docs-page-content .code-tab-panel pre {
              @apply rounded-b-lg; /* Lekerekítés csak alul */
@@ -248,20 +241,16 @@
         /* JSON válasz blokk (FÜLESHEZ IGAZÍTVA) (ZÖLDRE FRISSÍTVE A KIEMELÉS) */
         .response-panel {
             @apply p-5 text-sm font-mono text-gray-300 overflow-x-auto;
-            /* Eltávolítva: bg-gray-800, border-l-4, ... (ezt a wrapper kezeli) */
         }
         .response-panel .token-key { @apply text-cyan-400; }
         .response-panel .token-string { @apply text-green-400; }
         .response-panel .token-number { @apply text-yellow-400; }
         .response-panel .token-boolean { @apply text-purple-400; }
 
-        /* Eltávolítva: .code-label (már a fül neve jelzi) */
-
         .toc-link {
             @apply text-sm text-gray-500 hover:text-gray-700 border-l-2 border-gray-200 pl-4 py-1.5 transition-colors duration-200;
         }
         .toc-link.active {
-            /* ZÖLDRE FRISSÍTVE */
             @apply font-medium text-primary-green border-primary-green;
         }
 
@@ -457,13 +446,15 @@
                         </div>
                     </div>
 
-                    <!-- "Ready to accept" sáv (ZÖLDRE FRISSÍTVE) -->
-                    <div class="cta-gradient rounded-2xl p-10 flex flex-col md:flex-row items-center justify-between text-left fade-in-up shadow-lg">
+                    <!-- "Ready to accept" sáv (JAVÍTVA: A hiba a képről) -->
+                    <div class="bg-emerald-50 rounded-2xl p-10 flex flex-col md:flex-row items-center justify-between text-left fade-in-up shadow-lg border border-emerald-200">
                         <div>
-                            <h3 class="text-3xl font-bold text-white mb-3">Ready to accept HyperPay 402 payments?</h3>
-                            <p class="text-lg text-emerald-100 max-w-xl">Start accepting crypto payments over HTTP with HyperPay's blazing-fast infrastructure. No accounts, no OAuth, just payments.</p>
+                            <!-- JAVÍTVA: Szövegszínek feketére/sötétszürkére állítva -->
+                            <h3 class="text-3xl font-bold text-gray-900 mb-3">Ready to accept HyperPay 402 payments?</h3>
+                            <p class="text-lg text-gray-700 max-w-xl">Start accepting crypto payments over HTTP with HyperPay's blazing-fast infrastructure. No accounts, no OAuth, just payments.</p>
                         </div>
-                        <a href="#docs" class="btn-on-dark mt-8 md:mt-0 shrink-0 nav-link">
+                        <!-- JAVÍTVA: A gomb stílusa 'btn-primary'-re cserélve -->
+                        <a href="#docs" class="btn-primary mt-8 md:mt-0 shrink-0 nav-link">
                             Get Started <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
                         </a>
                     </div>
@@ -527,13 +518,15 @@
                 </div>
             </section>
 
-            <!-- Tokenomics Szekció (ZÖLDRE FRISSÍTVE) -->
+            <!-- Tokenomics Szekció (JAVÍTVA: A hiba a képről) -->
             <section class="py-24 bg-gray-50" id="tokenomics"> 
                 <div class="max-w-7xl mx-auto px-6 text-center fade-in-up">
-                    <div class="cta-gradient rounded-2xl p-10 max-w-2xl mx-auto shadow-lg">
-                        <h3 class="text-3xl font-bold text-green mb-3">Learn more about <span class="text-emerald-200">$HP402</span></h3>
-                        <p class="text-lg text-green-100 mb-8">Discover the utility and tokenomics behind the HyperPay 402 protocol's native token.</p>
-                        <a href="#docs" class="btn-on-dark max-w-xs mx-auto nav-link">
+                    <div class="bg-emerald-50 rounded-2xl p-10 max-w-2xl mx-auto shadow-lg border border-emerald-200">
+                        <!-- JAVÍTVA: Szövegszínek feketére/sötétszürkére állítva -->
+                        <h3 class="text-3xl font-bold text-gray-900 mb-3">Learn more about <span class="text-primary-green">$HP402</span></h3>
+                        <p class="text-lg text-gray-700 mb-8">Discover the utility and tokenomics behind the HyperPay 402 protocol's native token.</p>
+                        <!-- JAVÍTVA: A gomb stílusa 'btn-primary'-re cserélve -->
+                        <a href="#docs" class="btn-primary max-w-xs mx-auto nav-link">
                             Explore $HP402 <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
                         </a>
                     </div>
@@ -683,7 +676,7 @@
                     <h3>2. Verify an HTP payment</h3>
                     <p>Verify an HTP payment by making a POST request to our verification endpoint.</p>
                     
-                    <!-- ÚJ FÜLES RÉSZ (VERIFY) -->
+                    <!-- FÜLES RÉSZ (VERIFY) -->
                     <div class="code-tabs-wrapper" data-tab-group="verify">
                         <nav class="code-tab-nav">
                             <button class="code-tab-button active" data-tab="verify-request">Example Request (curl)</button>
@@ -729,7 +722,7 @@ curl -X POST 'https://api.hyperpay402.dev/v1/payments/verify' \
                     <h3>3. Settle the payment</h3>
                     <p>Once verified, settle the payment to claim the funds.</p>
 
-                    <!-- ÚJ FÜLES RÉSZ (SETTLE) -->
+                    <!-- FÜLES RÉSZ (SETTLE) -->
                     <div class="code-tabs-wrapper" data-tab-group="settle">
                         <nav class="code-tab-nav">
                             <button class="code-tab-button active" data-tab="settle-request">Example Request (curl)</button>
@@ -936,7 +929,7 @@ curl -X POST 'https://api.hyperpay402.dev/v1/payments/settle' \
                         
                         // Progress bar animáció
                         if (entry.target.classList.contains('animated-progress')) {
-                            entry.target.style.width = entry.target.dataset.width;
+                            entry.target.style.width = entry.target.dataset.width + '%'; // JAVÍTVA: % hozzáadva
                             observer.unobserve(entry.target); // Animálja csak egyszer
                         }
                     }
@@ -1071,7 +1064,7 @@ curl -X POST 'https://api.hyperpay402.dev/v1/payments/settle' \
                 console.error('Clipboard.js script did not load correctly.');
             }
             
-            // 11. DOKUMENTÁCIÓ: ÚJ FÜLES (TAB) LOGIKA
+            // 11. DOKUMENTÁCIÓ: FÜLES (TAB) LOGIKA
             const tabGroups = document.querySelectorAll('.code-tabs-wrapper');
             
             tabGroups.forEach(group => {
