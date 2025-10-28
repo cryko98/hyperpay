@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyperPay 402 - The Future of HTTP-Native Payments</title>
+    
+    <!-- Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Betűtípus (Inter) --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Ikonok (Lucide) --><script src="https://unpkg.com/lucide@0.294.0/dist/umd/lucide.min.js"></script>
+    
+    <!-- Vágólap (Clipboard.js) --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.11/clipboard.min.js"></script>
+
+
+    <style>
+        :root {
+            /* ZÖLD TÉMA - Lecserélve a kék/liláról */
+            --primary-green: #10B981; /* Tailwind emerald-500 */
+            --dark-green: #065F46;   /* Tailwind emerald-800 */
+            --light-green: #D1FAE5;  /* Tailwind emerald-100 */
+            --primary-teal: #14B8A6; /* Tailwind teal-500 */
+            --dark-teal: #0F766E;   /* Tailwind teal-700 */
+            
+            --text-dark: #1F2937;   /* Tailwind gray-800 */
+            --text-medium: #4B5563; /* Tailwind gray-600 */
+            --bg-light: #F9FAFB;    /* Tailwind gray-50 */
+            --border-light: #E5E7EB; /* Tailwind gray-200 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* Utility classes (ZÖLDRE FRISSÍTVE) */
+        .text-primary-green { color: var(--primary-green); }
+        .bg-primary-green { background-color: var(--primary-green); }
+        .hover\:bg-dark-green:hover { background-color: var(--dark-green); }
+        .border-light-green { border-color: var(--light-green); }
+        .cta-gradient {
+            /* Kékről/liláról zöldre/tealre cserélve */
+            @apply bg-gradient-to-r from-emerald-700 to-teal-800 text-white;
+        }
+
+        /* General button styles (ZÖLDRE FRISSÍTVE) */
+        .btn-primary {
+            @apply bg-primary-green text-white px-6 py-3 rounded-lg font-semibold hover:bg-dark-green transition-colors duration-300 flex items-center justify-center;
+        }
+        .btn-secondary {
+            @apply border border-gray-300 text-text-medium px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors duration-300 flex items-center justify-center;
+        }
+        /* Gomb a sötét CTA háttereken (ZÖLDRE FRISSÍTVE) */
+        .btn-on-dark {
+            @apply bg-white text-primary-green px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300 flex items-center justify-center;
+        }
+        
+        /* Glass / Blur Effekt a Fejlécekhez */
+        .header-sticky {
+            @apply sticky z-40 bg-white/70 backdrop-blur-md;
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Hero section background (ZÖLDRE FRISSÍTVE) */
+        .hero-bg {
+            background-color: #F9FAFB;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Dinamikus háttér-foltok (ZÖLDRE/TEALRE FRISSÍTVE) */
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -10%;
+            width: 50%;
+            padding-top: 50%;
+            border-radius: 50%;
+            /* Kékről Zöldre */
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0) 70%);
+            filter: blur(60px);
+            z-index: 0;
+        }
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: -20%;
+            width: 60%;
+            padding-top: 60%;
+            border-radius: 50%;
+            /* Liláról Tealre */
+            background: radial-gradient(circle, rgba(20, 184, 166, 0.1) 0%, rgba(20, 184, 166, 0) 70%);
+            filter: blur(80px);
+            z-index: 0;
+        }
+        .hero-bg > .max-w-7xl {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Card styles */
+        .card {
+            @apply bg-white rounded-2xl shadow-lg p-6 border border-gray-200;
+        }
+
+        /* Stats and Feature Cards */
+        .stat-card, .feature-card {
+            @apply card hover:shadow-xl transition-all duration-300 hover:-translate-y-1; 
+        }
+        .stat-card h3 {
+            @apply text-4xl font-extrabold text-text-dark mb-2;
+        }
+        .stat-card p {
+            @apply text-text-medium text-sm;
+        }
+        .feature-card .icon-wrapper {
+            /* ZÖLDRE FRISSÍTVE */
+            @apply w-12 h-12 rounded-full flex items-center justify-center mb-4 text-primary-green bg-emerald-50;
+        }
+        .feature-card h4 {
+            @apply text-xl font-semibold text-text-dark mb-2;
+        }
+        .feature-card p {
+            @apply text-text-medium text-base;
+        }
+
+        /* Progress Bar styles (ZÖLDRE FRISSÍTVE) */
+        .progress-bar-container {
+            @apply w-full bg-gray-200 rounded-full h-2.5;
+        }
+        .progress-bar {
+            @apply bg-primary-green h-2.5 rounded-full;
+            width: 0%; 
+            transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1); 
+        }
+        .progress-bar.is-visible {
+             /* A JavaScript állítja be a `data-width`-ot */
+        }
+
+
+        /* Fade-in-up animation */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Staggered (lépcsőzetes) animáció */
+        .staggered-fade-in-up > *:nth-child(1) { transition-delay: 0s; }
+        .staggered-fade-in-up > *:nth-child(2) { transition-delay: 0.1s; }
+        .staggered-fade-in-up > *:nth-child(3) { transition-delay: 0.2s; }
+        .staggered-fade-in-up > *:nth-child(4) { transition-delay: 0.3s; }
+        .staggered-fade-in-up > *:nth-child(5) { transition-delay: 0.4s; }
+        .staggered-fade-in-up > *:nth-child(6) { transition-delay: 0.5s; }
+
+
+        /* --- DOKUMENTÁCIÓS OLDAL STÍLUSAI (ZÖLDRE FRISSÍTVE) --- */
+        #docs-page-content {
+             background-color: #FFFFFF;
+             color: var(--text-dark);
+        }
+        
+        .docs-header {
+            /* Alkalmazva: header-sticky class */
+        }
+
+        .sidebar-link {
+            @apply text-sm text-gray-600 hover:text-gray-900 transition-colors py-2 px-3 rounded-lg;
+        }
+        .sidebar-link.active {
+            /* ZÖLDRE FRISSÍTVE */
+            @apply font-medium text-primary-green bg-emerald-50;
+        }
+        .sidebar-group-title {
+            @apply text-xs font-semibold text-gray-500 uppercase tracking-wider mt-8 mb-3 px-3;
+        }
+
+        #docs-page-content main h1 { @apply text-4xl font-extrabold text-text-dark mb-6; }
+        #docs-page-content main h2 { @apply text-3xl font-bold text-text-dark mt-12 mb-5 border-b pb-2 border-gray-200; }
+        #docs-page-content main h3 { @apply text-2xl font-semibold text-text-dark mt-8 mb-4; }
+        #docs-page-content main p { @apply text-gray-700 leading-relaxed mb-4; }
+        #docs-page-content main ul { @apply list-disc list-inside text-gray-700 leading-relaxed mb-4 pl-6; }
+        #docs-page-content main ol { @apply list-decimal list-inside text-gray-700 leading-relaxed mb-4 pl-6; }
+        #docs-page-content main a { 
+            /* ZÖLDRE FRISSÍTVE */
+            @apply text-primary-green hover:underline; 
+        }
+        
+        /* ÚJ: FÜLES (TABBED) FELÜLET A KÓDHOZ */
+        .code-tabs-wrapper {
+            @apply rounded-lg shadow-md my-6 bg-gray-900;
+        }
+        .code-tab-nav {
+            @apply flex border-b border-gray-700;
+        }
+        .code-tab-button {
+            @apply py-3 px-5 text-sm font-medium text-gray-400 border-b-2 border-transparent -mb-px transition-all duration-200;
+        }
+        .code-tab-button.active {
+            @apply text-white border-primary-green;
+        }
+        .code-tab-button:not(.active):hover {
+            @apply text-gray-200;
+        }
+        .code-tab-panel {
+            @apply hidden; /* JS kezeli a megjelenítést */
+        }
+        .code-tab-panel.active {
+            @apply block;
+        }
+
+        /* Kód blokk és JSON válasz stílusok (FÜLESHEZ IGAZÍTVA) */
+        .code-block-wrapper {
+            @apply relative; /* A copy gomb pozicionálásához */
+        }
+        #docs-page-content pre {
+            @apply p-5 overflow-x-auto text-sm font-mono;
+            /* Eltávolítva: bg-gray-900, rounded-lg, my-6, shadow-md (ezt a wrapper kezeli) */
+            /* Eltávolítva: pt-12 (ezt a wrapper kezeli) */
+        }
+        #docs-page-content .code-tab-panel pre {
+             @apply rounded-b-lg; /* Lekerekítés csak alul */
+        }
+        
+        #docs-page-content code {
+            @apply font-mono;
+        }
+        #docs-page-content :not(pre) > code {
+            @apply bg-gray-100 text-red-600 px-1.5 py-0.5 rounded-md text-sm;
+        }
+        
+        /* Copy gomb (FÜLESHEZ IGAZÍTVA) */
+        .copy-code-btn {
+            @apply absolute top-3 right-3 bg-gray-700 text-gray-300 hover:bg-gray-600 text-xs font-medium px-3 py-1.5 rounded-md transition-colors duration-200 flex items-center gap-1.5 z-10;
+        }
+        .copy-code-btn-icon {
+            @apply w-4 h-4;
+        }
+
+        /* JSON válasz blokk (FÜLESHEZ IGAZÍTVA) (ZÖLDRE FRISSÍTVE A KIEMELÉS) */
+        .response-panel {
+            @apply p-5 text-sm font-mono text-gray-300 overflow-x-auto;
+            /* Eltávolítva: bg-gray-800, border-l-4, ... (ezt a wrapper kezeli) */
+        }
+        .response-panel .token-key { @apply text-cyan-400; }
+        .response-panel .token-string { @apply text-green-400; }
+        .response-panel .token-number { @apply text-yellow-400; }
+        .response-panel .token-boolean { @apply text-purple-400; }
+
+        /* Eltávolítva: .code-label (már a fül neve jelzi) */
+
+        .toc-link {
+            @apply text-sm text-gray-500 hover:text-gray-700 border-l-2 border-gray-200 pl-4 py-1.5 transition-colors duration-200;
+        }
+        .toc-link.active {
+            /* ZÖLDRE FRISSÍTVE */
+            @apply font-medium text-primary-green border-primary-green;
+        }
+
+        /* CA Cím stílusok */
+        .ca-address-box {
+            @apply bg-gray-100 border border-gray-200 rounded-md px-3 py-1.5 text-sm font-mono text-gray-700 cursor-pointer hover:bg-gray-200 transition-colors duration-200;
+        }
+        .ca-address-box.copied {
+            @apply bg-green-100 border-green-300 text-green-700;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Figyelmeztető sáv (Banner) (ZÖLDRE FRISSÍTVE) -->
+    <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-center py-2 text-sm font-medium sticky top-0 z-50">
+        ✨ Powered by <span class="font-bold">HyperPay 402</span> - Next-Gen HTTP-Native Payments
+    </div>
+
+    <!-- NÉZET 1: FŐOLDAL (LANDING PAGE) -->
+    <div id="landing-page-content">
+        <!-- Fejléc (Header) -->
+        <header class="header-sticky py-4 border-b border-gray-100 top-[2.25rem] z-40">
+            <nav class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+                <a href="#home" class="flex items-center space-x-2 nav-link">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- SVG (ZÖLDRE FRISSÍTVE) -->
+                        <path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM13 18H11V16H13V18ZM13 14H11V6H13V14Z" fill="var(--primary-green)"/>
+                    </svg>
+                    <!-- Cím (ZÖLDRE FRISSÍTVE) -->
+                    <span class="text-2xl font-bold text-gray-900">HyperPay <span class="text-primary-green">402</span></span>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <!-- Navigáció (ZÖLDRE FRISSÍTVE A HOVER) -->
+                    <a href="#features" class="text-gray-600 hover:text-primary-green transition-colors nav-link font-medium">Features</a>
+                    <a href="#status" class="text-gray-600 hover:text-primary-green transition-colors nav-link font-medium">Status</a>
+                    <a href="#docs" class="text-gray-600 hover:text-primary-green transition-colors nav-link font-medium">Docs</a>
+                    <a href="#tokenomics" class="text-gray-600 hover:text-primary-green transition-colors nav-link font-medium">$HP402</a> 
+                </div>
+
+                <!-- Desktop CA és Gomb -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <div id="ca-address-display" class="ca-address-box" title="Click to copy CA address">
+                        CA: <span id="ca-address-text">0xABC123DEF4567890ABCDEF1234567890</span>
+                    </div>
+                    <a href="#docs" class="btn-primary nav-link">Get Started <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i></a>
+                </div>
+                
+                <!-- Mobil menü gomb (ZÖLDRE FRISSÍTVE A HOVER) -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-primary-green">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </nav>
+            
+            <!-- Mobil menü (lenyíló) (ZÖLDRE FRISSÍTVE A HOVER) -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white/90 backdrop-blur-md px-6 py-4 border-t border-gray-100">
+                <nav class="flex flex-col space-y-3">
+                    <a href="#features" class="text-gray-700 hover:text-primary-green transition-colors py-1 nav-link font-medium">Features</a>
+                    <a href="#status" class="text-gray-700 hover:text-primary-green transition-colors py-1 nav-link font-medium">Status</a>
+                    <a href="#docs" class="text-gray-700 hover:text-primary-green transition-colors py-1 nav-link font-medium">Docs</a>
+                    <a href="#tokenomics" class="text-gray-700 hover:text-primary-green transition-colors py-1 nav-link font-medium">$HP402</a>
+                    
+                    <!-- Mobil CA -->
+                    <div id="ca-address-display-mobile" class="ca-address-box mx-auto w-full text-center mt-4" title="Click to copy CA address">
+                        CA: <span id="ca-address-text-mobile">0xABC123DEF4567890ABCDEF1234567890</span>
+                    </div>
+                    <a href="#docs" class="btn-primary text-center mt-3 nav-link">Get Started <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i></a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="min-h-screen">
+            <!-- Hero Szekció (ZÖLDRE FRISSÍTVE) -->
+            <section class="hero-bg py-24 md:py-40">
+                <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    
+                    <div class="fade-in-up">
+                        <span class="inline-flex items-center text-sm font-medium text-emerald-700 bg-emerald-100 rounded-full px-4 py-1.5 mb-5 shadow-sm">
+                            <i data-lucide="zap" class="w-4 h-4 mr-2 text-primary-green"></i>
+                            High performance HyperPay 402 Protocol Infrastructure
+                        </span>
+                        <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 leading-tight mb-8">
+                            Instant <span class="text-primary-green">HTTP-Native</span> Crypto Transfers
+                        </h1>
+                        <p class="text-xl text-gray-700 max-w-lg mb-10">
+                            HyperPay 402 provides a blazing-fast, production-grade infrastructure for the HTP payment protocol. Accept crypto payments over HTTP with sub-50ms latency.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-5 mb-14">
+                            <a href="#docs" class="btn-primary nav-link">
+                                Start Building <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                            </a>
+                            <a href="#status" class="btn-secondary nav-link">
+                                View Status <i data-lucide="activity" class="w-5 h-5 ml-2"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-gray-700 text-base font-medium">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-green-500"></i> <!-- Ez már zöld volt -->
+                                <span>99.99% UPTIME</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="timer" class="w-6 h-6 text-primary-green"></i> <!-- Zöldre cserélve -->
+                                <span>&lt;50ms LATENCY</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="headphones" class="w-6 h-6 text-teal-600"></i> <!-- Liláról tealre cserélve -->
+                                <span>24/7 SUPPORT</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Speed Card (ZÖLDRE FRISSÍTVE) -->
+                    <div class="card lg:ml-auto w-full max-w-md p-8 fade-in-up" id="speed-card">
+                        <h3 class="text-xl font-bold text-gray-900 mb-6">Payment Speed Overview</h3>
+                        <p class="text-sm text-gray-500 mb-5 uppercase tracking-wide">VERIFICATION LATENCY COMPARISON</p>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-gray-700 font-semibold">HyperPay 402</span>
+                                    <span class="text-primary-green font-bold text-base">45ms</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar animated-progress" data-width="85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-gray-700 font-semibold">Direct HTP Integration</span>
+                                    <span class="text-gray-500 text-base">320ms</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar animated-progress" data-width="40%" style="background-color: #9CA3AF;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-gray-700 font-semibold">Manual Implementation</span>
+                                    <span class="text-gray-500 text-base">580ms</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar animated-progress" data-width="20%" style="background-color: #D1D5DB;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-10 pt-8 border-t border-gray-200">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-2">7x Faster <span class="text-primary-green">Performance</span></h4>
+                            <p class="text-gray-600">Compared to self-hosted HTP protocol solutions.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Szekció (ZÖLDRE FRISSÍTVE) -->
+            <section class="py-24 md:py-32 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-6 text-center">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-8 fade-in-up">
+                        Powering the future of <span class="text-primary-green">HTTP-native payments</span>
+                    </h2>
+                    <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-20 fade-in-up">
+                        Join countless developers, AI agents, and businesses building with the HyperPay 402 protocol. HyperPay makes crypto payments as fast and simple as HTTP requests.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-24 staggered-fade-in-up">
+                        <div class="stat-card">
+                            <i data-lucide="dollar-sign" class="w-10 h-10 mx-auto mb-4 text-green-600 bg-green-100 rounded-full p-2"></i> <!-- Zöld maradt -->
+                            <h3 class="animated-counter" data-target="75000000" data-format-suffix="M+">$0</h3>
+                            <p class="text-gray-700 font-medium">HP402 Payments Processed</p>
+                            <p class="text-xs text-gray-400 mt-1">Total payment volume handled</p>
+                        </div>
+                        <div class="stat-card">
+                            <i data-lucide="users" class="w-10 h-10 mx-auto mb-4 text-teal-600 bg-teal-100 rounded-full p-2"></i> <!-- Liláról tealre -->
+                            <h3 class="animated-counter" data-target="300" data-format-suffix="+">0</h3>
+                            <p class="text-gray-700 font-medium">Active Developers</p>
+                            <p class="text-xs text-gray-400 mt-1">Building with HyperPay 402</p>
+                        </div>
+                        <div class="stat-card">
+                            <i data-lucide="zap" class="w-10 h-10 mx-auto mb-4 text-yellow-600 bg-yellow-100 rounded-full p-2"></i> <!-- Sárga maradt -->
+                            <h3 class="animated-counter" data-target="40000" data-format-suffix="K+">0</h3>
+                            <p class="text-gray-700 font-medium">Payments Verified</p>
+                            <p class="text-xs text-gray-400 mt-1">Total HP402 transactions</p>
+                        </div>
+                        <div class="stat-card" id="status">
+                            <i data-lucide="activity" class="w-10 h-10 mx-auto mb-4 text-red-600 bg-red-100 rounded-full p-2"></i> <!-- Piros maradt -->
+                            <h3 class="animated-counter" data-target="99.99" data-format-suffix="%" data-decimals="2">0</h3>
+                            <p class="text-gray-700 font-medium">API Uptime</p>
+                            <p class="text-xs text-gray-400 mt-1">Guaranteed system reliability</p>
+                        </div>
+                    </div>
+
+                    <!-- "Ready to accept" sáv (ZÖLDRE FRISSÍTVE) -->
+                    <div class="cta-gradient rounded-2xl p-10 flex flex-col md:flex-row items-center justify-between text-left fade-in-up shadow-lg">
+                        <div>
+                            <h3 class="text-3xl font-bold text-white mb-3">Ready to accept HyperPay 402 payments?</h3>
+                            <p class="text-lg text-emerald-100 max-w-xl">Start accepting crypto payments over HTTP with HyperPay's blazing-fast infrastructure. No accounts, no OAuth, just payments.</p>
+                        </div>
+                        <a href="#docs" class="btn-on-dark mt-8 md:mt-0 shrink-0 nav-link">
+                            Get Started <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Szekció (ZÖLDRE FRISSÍTVE) -->
+            <section id="features" class="py-24 md:py-32 bg-white">
+                <div class="max-w-7xl mx-auto px-6 text-center">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-8 fade-in-up">
+                        Enterprise HyperPay 402 APIs <br> Built for <span class="text-primary-green">Scalability</span>
+                    </h2>
+                    <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-20 fade-in-up">
+                        HyperPay 402 provides production-grade HTP payment infrastructure with unmatched performance, reliability, and global reach. Accept crypto payments over HTTP without the complexity.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 staggered-fade-in-up">
+                        <div class="feature-card">
+                            <div class="icon-wrapper">
+                                <i data-lucide="zap" class="w-7 h-7"></i>
+                            </div>
+                            <h4>Sub-50ms Payment Verification</h4>
+                            <p>Blazing-fast HP402 payment verification and settlement. Optimized infrastructure processes 402 payment requests in under 50 milliseconds for seamless user experience.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon-wrapper">
+                                <i data-lucide="shield-check" class="w-7 h-7"></i>
+                            </div>
+                            <h4>Production-Grade Reliability</h4>
+                            <p>99.99% uptime SLA with redundant infrastructure, automated failover, and 24/7 monitoring. Enterprise-ready for mission-critical HP402 workloads.</p>
+                        </div>
+                        <div class="feature-card" id="docs-feature">
+                            <div class="icon-wrapper">
+                                <i data-lucide="code" class="w-7 h-7"></i>
+                            </div>
+                            <h4>Simple REST & WebSocket APIs</h4>
+                            <p>Clean, intuitive APIs for HP402 payment verification, settlement, and monitoring. Start accepting crypto payments with just a few lines of code.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon-wrapper">
+                                <i data-lucide="trending-up" class="w-7 h-7"></i>
+                            </div>
+                            <h4>Real-Time Payment Streams</h4>
+                            <p>Live WebSocket feeds for HP402 payment events, settlements, and transaction monitoring. Track every HP402 payment as it happens.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon-wrapper">
+                                <i data-lucide="network" class="w-7 h-7"></i>
+                            </div>
+                            <h4>Multi-Chain Support</h4>
+                            <p>Accept payments across any blockchain supported by HTP protocol. Unified API works seamlessly with Solana, Ethereum, and more.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon-wrapper">
+                                <i data-lucide="globe" class="w-7 h-7"></i>
+                            </div>
+                            <h4>Global Edge Network</h4>
+                            <p>Distributed infrastructure across North America, Europe, and Asia-Pacific. Low-latency HP402 payment processing worldwide.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tokenomics Szekció (ZÖLDRE FRISSÍTVE) -->
+            <section class="py-24 bg-gray-50" id="tokenomics"> 
+                <div class="max-w-7xl mx-auto px-6 text-center fade-in-up">
+                    <div class="cta-gradient rounded-2xl p-10 max-w-2xl mx-auto shadow-lg">
+                        <h3 class="text-3xl font-bold text-white mb-3">Learn more about <span class="text-emerald-200">$HP402</span></h3>
+                        <p class="text-lg text-emerald-100 mb-8">Discover the utility and tokenomics behind the HyperPay 402 protocol's native token.</p>
+                        <a href="#docs" class="btn-on-dark max-w-xs mx-auto nav-link">
+                            Explore $HP402 <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Lábléc (Footer) (ZÖLDRE FRISSÍTVE) -->
+        <footer class="bg-gray-100 py-16 border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 text-gray-600">
+                
+                <div>
+                    <a href="#home" class="flex items-center space-x-2 mb-5 nav-link">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM13 18H11V16H13V18ZM13 14H11V6H13V14Z" fill="var(--primary-green)"/>
+                        </svg>
+                        <span class="text-2xl font-bold text-gray-900">HyperPay <span class="text-primary-green">402</span></span>
+                    </a>
+                    <p class="text-sm leading-relaxed">High-performance infrastructure for the HTP payment protocol. Making crypto payments as simple as HTTP.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-4 text-lg">Product</h4>
+                    <ul class="space-y-3 text-base">
+                        <li><a href="#features" class="hover:text-primary-green transition-colors nav-link">Features</a></li>
+                        <li><a href="#status" class="hover:text-primary-green transition-colors nav-link">API Status</a></li>
+                        <li><a href="#tokenomics" class="hover:text-primary-green transition-colors nav-link">Token ($HP402)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-4 text-lg">Developers</h4>
+                    <ul class="space-y-3 text-base">
+                        <li><a href="#docs" class="hover:text-primary-green transition-colors nav-link">Documentation</a></li>
+                        <li><a href="#docs" class="hover:text-primary-green transition-colors nav-link">API Reference</a></li>
+                        <li><a href="#" class="hover:text-primary-green transition-colors">GitHub</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-gray-900 mb-4 text-lg">Community</h4>
+                    <ul class="space-y-3 text-base">
+                        <li><a href="#" class="hover:text-primary-green transition-colors">X (Twitter)</a></li>
+                        <li><a href="#" class="hover:text-primary-green transition-colors">Telegram</a></li>
+                        <li><a href="#" class="hover:text-primary-green transition-colors">Discord</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-6 mt-16 text-center text-gray-500 text-sm">
+                <p>&copy; 2024 HyperPay 402. All rights reserved.</p>
+            </div>
+        </footer>
+    </div> <!-- END OF #landing-page-content -->
+
+    <!-- NÉZET 2: DOKUMENTÁCIÓS OLDAL (ZÖLDRE FRISSÍTVE) -->
+    <div id="docs-page-content" class="hidden">
+        <div class="docs-header header-sticky top-[2.25rem] z-40">
+            <!-- Dokumentációs Fejléc -->
+            <header class="max-w-screen-2xl mx-auto px-6 h-16 flex items-center justify-between">
+                <a href="#home" class="flex items-center space-x-2 nav-link">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM13 18H11V16H13V18ZM13 14H11V6H13V14Z" fill="var(--primary-green)"/>
+                    </svg>
+                    <span class="text-xl font-bold text-gray-900">HyperPay <span class="text-primary-green">402</span></span>
+                    <span class="text-xl font-light text-gray-400 hidden sm:inline">/&nbsp; Docs</span>
+                </a>
+                
+                <!-- Kereső -->
+                <div class="relative w-full max-w-sm ml-8 hidden md:block">
+                    <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" placeholder="Search documentation..." class="w-full bg-gray-100 border border-gray-200 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-green focus:border-transparent">
+                </div>
+
+                <a href="#home" class="text-base font-medium text-gray-600 hover:text-primary-green hidden sm:block nav-link">
+                    Back to HyperPay402.dev <i data-lucide="arrow-right" class="w-4 h-4 inline-block ml-1"></i>
+                </a>
+            </header>
+        </div>
+
+        <!-- 3 oszlopos elrendezés -->
+        <div class="max-w-screen-2xl mx-auto px-6 flex">
+            
+            <!-- Bal oldali navigáció (Sidebar) -->
+            <aside class="w-64 shrink-0 py-12 pr-8 border-r border-gray-200 hidden lg:block sticky top-[6.25rem] h-[calc(100vh-6.25rem)] overflow-y-auto">
+                <nav class="flex flex-col">
+                    <h3 class="sidebar-group-title">Getting Started</h3>
+                    <a href="#" class="sidebar-link active">Introduction</a>
+                    <a href="#" class="sidebar-link">Data Limits</a>
+                    <a href="#" class="sidebar-link">Error Handling</a>
+                    
+                    <h3 class="sidebar-group-title">API Reference</h3>
+                    <a href="#" class="sidebar-link">Lightning API</a>
+                    <a href="#" class="sidebar-link">WebSocket API</a>
+                    <a href="#" class="sidebar-link">Webhooks</a>
+
+                    <h3 class="sidebar-group-title">Examples</h3>
+                    <a href="#" class="sidebar-link">Code Examples</a>
+                    <a href="#" class="sidebar-link">Javascript/Typescript</a>
+
+                    <h3 class="sidebar-group-title">Resources</h3>
+                    <a href="#" class="sidebar-link">Changelog</a>
+                    <a href="#" class="sidebar-link">Support</a>
+                </nav>
+            </aside>
+
+            <!-- Középső tartalom (Main) -->
+            <main class="flex-1 w-full max-w-4xl mx-auto py-12 px-0 md:px-10">
+                <article>
+                    <h1>Introduction</h1>
+                    <p>
+                        Welcome to the HyperPay 402 documentation. This document provides all the information you need to start building with the HyperPay 402 protocol and its high-performance infrastructure.
+                    </p>
+
+                    <h2 id="what-is-hyperpay">What is HyperPay 402 (HP402)?</h2>
+                    <p>
+                        HyperPay 402 is a production-grade API infrastructure for the <strong>HTP protocol</strong> (e.g., <code>http-402</code>) — the open standard for HTTP-native payments. We handle the complexity of HTP payment verification, settlement, and monitoring, allowing you to focus on building great products.
+                    </p>
+                    <p>
+                        HTP is an IETF-standard web status code (<code>402 Payment Required</code>) that enables services to charge for API access over HTTP using standard headers.
+                    </p>
+                    <ul>
+                        <li><strong>Account-free payments:</strong> No registration, email, or OAuth required.</li>
+                        <li><strong>Anonymity:</strong> Supports anonymous payments for privacy-focused systems.</li>
+                        <li><strong>Micro-payments:</strong> Enable usage-based monetization at any scale.</li>
+                        <li><strong>Zero fees:</strong> No traditional payment processor overhead.</li>
+                        <li><strong>Blockchain agnostic:</strong> Works with any blockchain or token.</li>
+                    </ul>
+
+                    <h2 id="key-features">Key Features</h2>
+                    <ul>
+                        <li><strong>Sub-50ms Payment Verification:</strong> Ultra-fast HP402 payment processing.</li>
+                        <li><strong>Production-Grade Reliability:</strong> 99.99% API uptime.</li>
+                        <li><strong>Multi-Chain Support:</strong> Accept payments on any blockchain supported by HTP.</li>
+                        <li><strong>Real-Time Event Streams:</strong> Monitor payments as they happen.</li>
+                        <li><strong>Global Infrastructure:</strong> Low-latency worldwide.</li>
+                    </ul>
+
+                    <h2 id="quick-start">Quick Start</h2>
+                    
+                    <h3>1. Get your API key</h3>
+                    <p>
+                        Sign up at <a href="#home" class="nav-link">hyperpay402.dev</a> to get your API key.
+                    </p>
+
+                    <h3>2. Verify an HTP payment</h3>
+                    <p>Verify an HTP payment by making a POST request to our verification endpoint.</p>
+                    
+                    <!-- ÚJ FÜLES RÉSZ (VERIFY) -->
+                    <div class="code-tabs-wrapper" data-tab-group="verify">
+                        <nav class="code-tab-nav">
+                            <button class="code-tab-button active" data-tab="verify-request">Example Request (curl)</button>
+                            <button class="code-tab-button" data-tab="verify-response">Example Response (JSON)</button>
+                        </nav>
+                        <div class="code-tab-panel active" id="tab-verify-request">
+                            <div class="code-block-wrapper">
+                                <button class="copy-code-btn" data-clipboard-target="#code-verify-request">
+                                    <i data-lucide="copy" class="copy-code-btn-icon"></i> Copy
+                                </button>
+                                <pre id="code-verify-request"><code>
+curl -X POST 'https://api.hyperpay402.dev/v1/payments/verify' \
+-H "Content-Type: application/json" \
+-H "Authorization: Bearer YOUR_API_KEY" \
+-d '{
+    "payment_token": "...",
+    "recipient_wallet": "YOUR_WALLET_ADDRESS"
+}'
+                                </code></pre>
+                            </div>
+                        </div>
+                        <div class="code-tab-panel" id="tab-verify-response">
+                            <div class="response-panel">
+                                {
+                                <br>
+                                &nbsp;&nbsp;<span class="token-key">"status"</span>: <span class="token-string">"verified"</span>,
+                                <br>
+                                &nbsp;&nbsp;<span class="token-key">"payment_id"</span>: <span class="token-string">"pay_abc123xyz789"</span>,
+                                <br>
+                                &nbsp;&nbsp;<span class="token-key">"amount"</span>: <span class="token-number">1000000</span>,
+                                <br>
+                                &nbsp;&nbsp;<span class="token-key">"currency"</span>: <span class="token-string">"usd"</span>,
+                                <br>
+                                &nbsp;&nbsp;<span class="token-key">"verified_at"</span>: <span class="token-number">1678886400</span>
+                                <br>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FÜLES RÉSZ VÉGE -->
+
+
+                    <h3>3. Settle the payment</h3>
+                    <p>Once verified, settle the payment to claim the funds.</p>
+
+                    <!-- ÚJ FÜLES RÉSZ (SETTLE) -->
+                    <div class="code-tabs-wrapper" data-tab-group="settle">
+                        <nav class="code-tab-nav">
+                            <button class="code-tab-button active" data-tab="settle-request">Example Request (curl)</button>
+                            <button class="code-tab-button" data-tab="settle-response">Example Response (JSON)</button>
+                        </nav>
+                        <div class="code-tab-panel active" id="tab-settle-request">
+                            <div class="code-block-wrapper">
+                                <button class="copy-code-btn" data-clipboard-target="#code-settle-request">
+                                    <i data-lucide="copy" class="copy-code-btn-icon"></i> Copy
+                                </button>
+                                <pre id="code-settle-request"><code>
+curl -X POST 'https://api.hyperpay402.dev/v1/payments/settle' \
+-H "Content-Type: application/json" \
+-H "Authorization: Bearer YOUR_API_KEY" \
+-d '{
+    "payment_id": "pay_abc123xyz789"
+}'
+                                </code></pre>
+                            </div>
+                        </div>
+                        <div class="code-tab-panel" id="tab-settle-response">
+                            <div class="response-panel">
+                                {
+                                <br>
+                                &nbsp;&nbsp;<span class="token-key">"status"</span>: <span class="token-string">"settled"</span>,
+                                <br>
+                                &nbsp;&nbsp;<span class="token-key">"payment_id"</span>: <span class="token-string">"pay_abc123xyz789"</span>,
+                                <br>
+                                &nbsp;&nbsp;<span class="token-key">"settled_at"</span>: <span class="token-number">1678886405</span>,
+                                <br>
+                                &nbsp;&nbsp;<span class="token-key">"transaction_hash"</span>: <span class="token-string">"0x..."</span>
+                                <br>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FÜLES RÉSZ VÉGE -->
+
+
+                    <h2 id="doc-structure">Documentation Structure</h2>
+                    <ul>
+                        <li><strong>Getting Started:</strong> Set up your API key and integrate HTP.</li>
+                        <li><strong>Payment Verification API:</strong> Verify HTP payments.</li>
+                        <li><strong>Settlement API:</strong> Settle verified payments.</li>
+                        <li><strong>WebSocket API:</strong> Real-time payment events.</li>
+                        <li><strong>Authentication:</strong> API authentication guide.</li>
+                        <li><strong>Error Handling:</strong> Common errors and solutions.</li>
+                        <li><strong>Examples:</strong> Code examples in multiple languages.</li>
+                    </ul>
+
+                    <h2 id="resources">HyperPay 402 Resources</h2>
+                    <ul>
+                        <li><strong>HTP Protocol:</strong> <a href="#">htp-protocol.org</a></li>
+                        <li><strong>HTP Documentation:</strong> <a href="#">htp.github.io</a></li>
+                        <li><strong>HTP on Twitter:</strong> <a href="#">@htp_protocol</a></li>
+                    </ul>
+                    
+                    <h2 id="support">Support</h2>
+                    <ul>
+                        <li><strong>GitHub Issues:</strong> <a href="#">github.com/hyperpay402</a></li>
+                        <li><strong>Twitter:</strong> <a href="#">@hyperpay402_dev</a></li>
+                        <li><strong>Email:</strong> <code>support@hyperpay402.dev</code></li>
+                    </ul>
+                </article>
+            </main>
+
+            <!-- Jobb oldali tartalomjegyzék (On-page TOC) -->
+            <aside class="w-56 shrink-0 py-12 pl-8 hidden xl:block sticky top-[6.25rem] h-[calc(100vh-6.25rem)] overflow-y-auto">
+                <h3 class="text-sm font-bold text-gray-900 mb-5 uppercase tracking-wide">On this page</h3>
+                <nav class="flex flex-col space-y-2" id="toc-nav">
+                    <a href="#what-is-hyperpay" class="toc-link active">What is HyperPay 402 (HP402)?</a>
+                    <a href="#key-features" class="toc-link">Key Features</a>
+                    <a href="#quick-start" class="toc-link">Quick Start</a>
+                    <a href="#doc-structure" class="toc-link">Documentation Structure</a>
+                    <a href="#resources" class="toc-link">HyperPay 402 Resources</a>
+                    <a href="#support" class="toc-link">Support</a>
+                </nav>
+            </aside>
+
+        </div>
+    </div> <!-- END OF #docs-page-content -->
+
+
+    <!-- EGYESÍTETT JAVASCRIPT LOGIKA -->
+    <script>
+        // Oldalnézet váltó elemek
+        const landingPageContent = document.getElementById('landing-page-content');
+        const docsPageContent = document.getElementById('docs-page-content');
+
+        /**
+         * Megjelenít egy oldalt és elrejti a többit
+         * @param {'landing' | 'docs'} pageName Az oldal neve
+         */
+        function showPage(pageName) {
+            landingPageContent.classList.add('hidden');
+            docsPageContent.classList.add('hidden');
+            
+            if (pageName === 'landing') {
+                landingPageContent.classList.remove('hidden');
+            } else if (pageName === 'docs') {
+                docsPageContent.classList.remove('hidden');
+            }
+            window.scrollTo(0, 0); // Always scroll to top on page switch
+            
+            // Frissíteni a Lucide ikonokat minden oldalváltáskor
+            try {
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+            } catch (e) {
+                console.error("Error creating Lucide icons during page switch:", e);
+            }
+        }
+
+        // --- INICIALIZÁLÁS ---
+        window.onload = () => {
+            // 1. Lucide ikonok inicializálása (első alkalommal)
+            try {
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                } else {
+                    console.error("Lucide icons script (lucide.min.js) did not load correctly.");
+                }
+            } catch (e) {
+                console.error("Error creating Lucide icons:", e);
+            }
+
+            // 2. FŐOLDAL: Mobil menü kezelése
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // --- ANIMÁCIÓK INTERSECTION OBSERVER-REL ---
+            
+            // 3. FŐOLDAL: Fade-in-up animáció görgetéskor
+            const faders = document.querySelectorAll('.fade-in-up');
+            
+            // 4. Animált számlálók
+            const counters = document.querySelectorAll('.animated-counter');
+            
+            // 5. Animált progress bar-ok
+            const progressBars = document.querySelectorAll('.animated-progress');
+
+            // Segédfüggvény a számláló animációhoz
+            function startCounter(el) {
+                const target = parseFloat(el.dataset.target);
+                const duration = 1500; // 1.5 másodperc
+                const suffix = el.dataset.formatSuffix || '';
+                const prefix = el.dataset.formatPrefix || '';
+                const decimals = parseInt(el.dataset.decimals, 10) || 0;
+                
+                let start = null;
+                
+                function step(timestamp) {
+                    if (!start) start = timestamp;
+                    const progress = Math.min((timestamp - start) / duration, 1);
+                    let currentValue = progress * target;
+
+                    // Formázás
+                    if (suffix === 'M+') {
+                        currentValue = (currentValue / 1000000);
+                        el.textContent = prefix + currentValue.toLocaleString(undefined, {maximumFractionDigits: 1}) + suffix;
+                    } else if (suffix === 'K+') {
+                        currentValue = (currentValue / 1000);
+                        el.textContent = prefix + currentValue.toLocaleString(undefined, {maximumFractionDigits: 1}) + suffix;
+                    } else {
+                        el.textContent = prefix + currentValue.toLocaleString(undefined, {minimumFractionDigits: decimals, maximumFractionDigits: decimals}) + suffix;
+                    }
+                    
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        // Biztosítja a pontos végső értéket
+                        if (suffix === 'M+') {
+                            el.textContent = prefix + (target / 1000000).toLocaleString(undefined, {maximumFractionDigits: 1}) + suffix;
+                        } else if (suffix === 'K+') {
+                            el.textContent = prefix + (target / 1000).toLocaleString(undefined, {maximumFractionDigits: 1}) + suffix;
+                        } else {
+                            el.textContent = prefix + target.toLocaleString(undefined, {minimumFractionDigits: decimals, maximumFractionDigits: decimals}) + suffix;
+                        }
+                    }
+                }
+                window.requestAnimationFrame(step);
+            }
+
+
+            const animationObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Fade-in-up animáció
+                        if (entry.target.classList.contains('fade-in-up')) {
+                            entry.target.classList.add('is-visible');
+                        }
+                        
+                        // Számláló animáció
+                        if (entry.target.classList.contains('animated-counter')) {
+                            startCounter(entry.target);
+                            observer.unobserve(entry.target); // Animálja csak egyszer
+                        }
+                        
+                        // Progress bar animáció
+                        if (entry.target.classList.contains('animated-progress')) {
+                            entry.target.style.width = entry.target.dataset.width;
+                            observer.unobserve(entry.target); // Animálja csak egyszer
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.1, // 10% láthatóság
+                rootMargin: "0px 0px -50px 0px" // 50px-el hamarabb indul
+            });
+
+            // Figyelők hozzáadása az elemekhez
+            faders.forEach(fader => animationObserver.observe(fader));
+            counters.forEach(counter => animationObserver.observe(counter));
+            progressBars.forEach(bar => animationObserver.observe(bar));
+
+
+            // 6. DOKUMENTÁCIÓ: Scrollspy a jobb oldali menühöz
+            const sections = document.querySelectorAll('#docs-page-content main h2');
+            const tocNav = document.getElementById('toc-nav');
+            if (sections.length > 0 && tocNav) {
+                const tocLinks = tocNav.querySelectorAll('.toc-link');
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.getAttribute('id');
+                            tocLinks.forEach(link => {
+                                link.classList.remove('active', 'font-medium', 'text-primary-green', 'border-primary-green');
+                                if (link.getAttribute('href') === `#${id}`) {
+                                    link.classList.add('active', 'font-medium', 'text-primary-green', 'border-primary-green');
+                                }
+                            });
+                        }
+                    });
+                }, { rootMargin: "-50% 0px -50% 0px" }); // Középen aktiválódik
+
+                sections.forEach(section => {
+                    observer.observe(section);
+                });
+            }
+            
+            // 7. Oldalváltó és görgető logika
+            document.querySelectorAll('.nav-link').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+
+                    if(mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+
+                    if (href === '#docs') {
+                        showPage('docs');
+                    } else if (href === '#home') {
+                        showPage('landing');
+                    } else if (href.startsWith('#') && href.length > 1) {
+                        showPage('landing'); // Biztosítjuk, hogy a főoldal látható legyen
+                        setTimeout(() => {
+                            const targetElement = document.querySelector(href);
+                            if (targetElement) {
+                                targetElement.scrollIntoView({
+                                    behavior: 'smooth'
+                                });
+                            }
+                        }, 100); 
+                    }
+                });
+            });
+
+            // 8. CA Cím másolása
+            const caAddressText = "0xABC123DEF4567890ABCDEF1234567890"; // A valós CA cím ide kerül!
+            const caDisplayDesktop = document.getElementById('ca-address-display');
+            const caDisplayTextDesktop = document.getElementById('ca-address-text');
+            const caDisplayMobile = document.getElementById('ca-address-display-mobile');
+            const caDisplayTextMobile = document.getElementById('ca-address-text-mobile');
+
+            if (caDisplayTextDesktop) caDisplayTextDesktop.textContent = caAddressText;
+            if (caDisplayTextMobile) caDisplayTextMobile.textContent = caAddressText;
+
+            function copyCaAddress(event) {
+                const targetElement = event.currentTarget; 
+                const spanElement = targetElement.querySelector('span');
+                if (!spanElement) return;
+
+                navigator.clipboard.writeText(caAddressText).then(() => {
+                    const originalText = spanElement.textContent;
+                    spanElement.textContent = 'Copied!';
+                    targetElement.classList.add('copied');
+                    
+                    setTimeout(() => {
+                        spanElement.textContent = originalText; // Restore original text
+                        targetElement.classList.remove('copied');
+                    }, 1500);
+                }).catch(err => {
+                    console.error('Failed to copy CA address: ', err);
+                });
+            }
+
+            if (caDisplayDesktop) {
+                caDisplayDesktop.addEventListener('click', copyCaAddress);
+            }
+            if (caDisplayMobile) {
+                caDisplayMobile.addEventListener('click', copyCaAddress);
+            }
+
+            // 9. Kezdeti oldal beállítása (ha van hash, pl. #docs)
+            if (window.location.hash === '#docs') {
+                showPage('docs');
+            } else {
+                showPage('landing');
+            }
+            
+            // 10. DOKUMENTÁCIÓ: Copy gomb logika
+            if (typeof ClipboardJS !== 'undefined') {
+                const clipboard = new ClipboardJS('.copy-code-btn');
+                
+                clipboard.on('success', function(e) {
+                    const originalText = e.trigger.innerHTML;
+                    e.trigger.innerHTML = '<i data-lucide="check" class="copy-code-btn-icon"></i> Copied!';
+                    lucide.createIcons(); // Újra kell generálni az ikont
+                    
+                    setTimeout(() => {
+                        e.trigger.innerHTML = originalText;
+                        lucide.createIcons();
+                    }, 2000);
+                    
+                    e.clearSelection();
+                });
+
+                clipboard.on('error', function(e) {
+                    console.error('Failed to copy code:', e);
+                });
+            } else {
+                console.error('Clipboard.js script did not load correctly.');
+            }
+            
+            // 11. DOKUMENTÁCIÓ: ÚJ FÜLES (TAB) LOGIKA
+            const tabGroups = document.querySelectorAll('.code-tabs-wrapper');
+            
+            tabGroups.forEach(group => {
+                const tabs = group.querySelectorAll('.code-tab-button');
+                const panels = group.querySelectorAll('.code-tab-panel');
+                
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        // Gombok és panelek alaphelyzetbe állítása
+                        tabs.forEach(t => t.classList.remove('active'));
+                        panels.forEach(p => p.classList.remove('active'));
+                        
+                        // Aktív fül és panel beállítása
+                        tab.classList.add('active');
+                        const targetPanelId = 'tab-' + tab.dataset.tab;
+                        const targetPanel = group.querySelector('#' + targetPanelId);
+                        if (targetPanel) {
+                            targetPanel.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+        };
+
+    </script>
+</body>
+</html>
+
